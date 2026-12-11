@@ -39,10 +39,12 @@ const App = () => {
 
   //for checking session
   useEffect(() => {
-    console.log("11")
+    console.log("1");
     const authenticateUser = async () => {
       try {
-        setLoading(true)
+        setLoading(true);
+        console.log("11");
+
         const checkAuth = await checkSession();
         console.log("CHEK AUTH :", checkAuth);
         if (checkAuth.isAuth) {

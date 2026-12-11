@@ -17,7 +17,6 @@ async function booking_with_payment(req, res) {
     const user_Id = user.session._id;
     const fullName = `${user.session.firstName} ${user.session.lastName}`;
 
-
     const {
       requestId,
       property_Id,
@@ -70,12 +69,12 @@ async function booking_with_payment(req, res) {
     // 3️⃣ Update Request status to "Paid"
     await requestCollection.updateOne(
       { _id: ObjectId.createFromHexString(requestId) },
-      { $set: { status: "Paid" } }
+      { $set: { status: "Paid" } },
     );
     // 4️⃣ Update Booking status to "Booked"
     await bookingCollection.updateOne(
       { _id: booking_Id },
-      { $set: { status: "Booked" } }
+      { $set: { status: "Booked" } },
     );
 
     return res.status(201).json({

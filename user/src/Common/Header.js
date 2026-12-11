@@ -181,8 +181,7 @@ const Header = () => {
                     className="rounded-circle me-2"
                     width="35"
                     height="35"
-                  />
-                  <span className="d-none d-lg-inline">Profile</span>
+                  />{" "}
                 </button>
 
                 {login ? (

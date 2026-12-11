@@ -19,10 +19,10 @@ const Profile = () => {
 };
 
 function Main() {
-  const [isEditing, setIsEditing] = useState(false);  // State to manage editing mode
+  const [isEditing, setIsEditing] = useState(false); // State to manage editing mode
 
-  const [passwordVisible, setPasswordVisible] = useState(false);// State to manage password visibility
-  const [selectedFile, setSelectedFile] = useState(null);// State to store Selected File Temporary
+  const [passwordVisible, setPasswordVisible] = useState(false); // State to manage password visibility
+  const [selectedFile, setSelectedFile] = useState(null); // State to store Selected File Temporary
 
   // State to store user data
   const [user, setUser] = useState({
@@ -65,19 +65,20 @@ function Main() {
       newErrors.phoneNo = "Phone number must be 10 digits";
     }
 
-
     // Password Validation (Minimum 8 Characters + Strong Pattern)
-    const strongPasswordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[!@#$%^&*])[A-Za-z\d!@#$%^&*]{8,}$/;
+    const strongPasswordRegex =
+      /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[!@#$%^&*])[A-Za-z\d!@#$%^&*]{8,}$/;
 
     if (user.password.length < 8) {
       newErrors.password = "Password must be at least 8 characters";
     } else if (!strongPasswordRegex.test(user.password)) {
-      newErrors.password = "Password must include uppercase, lowercase, number, and special character";
+      newErrors.password =
+        "Password must include uppercase, lowercase, number, and special character";
     }
     // Bio Validation (Optional)
-    if (user.bio.length < 20) {
-      newErrors.bio = "Bio must be at least 20 characters"
-    }
+    // if (user.bio.length < 20) {
+    //   newErrors.bio = "Bio must be at least 20 characters"
+    // }
     setErrors(newErrors);
     return Object.keys(newErrors).length === 0; // Returns true if no errors
   };
@@ -100,7 +101,6 @@ function Main() {
       return;
     }
 
-
     try {
       const formData = new FormData();
       formData.append("firstName", user.firstName);
@@ -113,12 +113,12 @@ function Main() {
       user.profilePic !== "/assets/images/nodp.webp"
         ? await axios.post(`${BACKEND_URL}/update_profile`, formData)
         : await axios.post(`${BACKEND_URL}/update_profile`, {
-          firstName: user.firstName,
-          lastName: user.lastName,
-          email: user.email,
-          phoneNo: user.phoneNo,
-          bio: user.bio,
-        });
+            firstName: user.firstName,
+            lastName: user.lastName,
+            email: user.email,
+            phoneNo: user.phoneNo,
+            bio: user.bio,
+          });
 
       setIsEditing(false);
       toast.success("Profile Updated Successfully");
@@ -178,9 +178,7 @@ function Main() {
       >
         {/* Profile Image Section */}
         <div className="position-relative d-flex justify-content-center">
-          <Link
-            to={`${BACKEND_URL}/images/profilePic/${user.profilePic}`}
-          >
+          <Link to={`${BACKEND_URL}/images/profilePic/${user.profilePic}`}>
             <img
               src={
                 selectedFile ||
@@ -213,7 +211,6 @@ function Main() {
         {isEditing ? (
           // Editable form
           <div className="mt-3">
-
             {/* firstName & lastName */}
             <div className="d-flex justify-content-center align-content-center gap-2 mb-3">
               <div className="w-50">
@@ -227,9 +224,7 @@ function Main() {
                   required
                 />
                 {errors.firstName && (
-                  <small className="text-danger mr-5">
-                    {errors.firstName}
-                  </small>
+                  <small className="text-danger mr-5">{errors.firstName}</small>
                 )}
               </div>
               <div className="w-50">
@@ -241,11 +236,9 @@ function Main() {
                   className="form-control mb-1"
                   required
                 />
-                {
-                  errors.lastName && (
-                    <small className="text-danger mr-5">{errors.lastName}</small>
-                  )
-                }
+                {errors.lastName && (
+                  <small className="text-danger mr-5">{errors.lastName}</small>
+                )}
               </div>
             </div>
             {/* Email Input */}
@@ -281,19 +274,23 @@ function Main() {
                 onClick={togglePasswordVisibility}
               >
                 <i
-                  className={`fa ${passwordVisible ? "fa-eye-slash" : "fa-eye"
-                    }`}
+                  className={`fa ${
+                    passwordVisible ? "fa-eye-slash" : "fa-eye"
+                  }`}
                 ></i>
               </span>
               {errors.password && (
-                <small className="text-danger mt-2 mx-2">{errors.password}</small>
+                <small className="text-danger mt-2 mx-2">
+                  {errors.password}
+                </small>
               )}
             </div>
 
             {/* Phone Number Input */}
             <div className="mb-3 input-group">
               <input
-                input type="tel"
+                input
+                type="tel"
                 placeholder="Enter your phone number"
                 pattern="^[0-9]+$"
                 name="phoneNo"
@@ -303,7 +300,9 @@ function Main() {
                 required
               />
               {errors.phoneNo && (
-                <small className="text-danger mx-2 mt-2">{errors.phoneNo}</small>
+                <small className="text-danger mx-2 mt-2">
+                  {errors.phoneNo}
+                </small>
               )}
             </div>
 

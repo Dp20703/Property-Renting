@@ -1,3 +1,5 @@
-RENTING PROPERTIES.pdf
 backend/API/updateOwner.js
 *.zip
+*/node_modules
+*.env
+

@@ -16,15 +16,15 @@ async function login(req, res) {
       console.log("LOGIN REQ SEESSION ", req.session.user);
 
       const userDatas = req.session.user;
-      
+
       res.status(200).json({
         message: "Login Successfully",
         success: true,
-        userDetails: userDatas, 
+        userDetails: userDatas,
       });
     }
   } catch (error) {
-    console.log("Login Error:",error);
+    console.log("Login Error:", error);
     res.status(500).json({ message: "Internal server error" });
   }
 }

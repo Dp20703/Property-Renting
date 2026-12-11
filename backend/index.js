@@ -1,4 +1,6 @@
 const connectDB = require("./DB/connectDB");
+require("dotenv").config();
+const morgan = require("morgan");
 const express = require("express");
 const cors = require("cors");
 const path = require("path");
@@ -69,30 +71,36 @@ const app = express();
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
 const client = new OAuth2Client(process.env.GOOGLE_CLIENT_ID);
-app.set("trust proxy", 1)
+app.set("trust proxy", 1);
 app.use(
   cors({
-    origin: ["https://renting-property-user.vercel.app", "http://localhost:3000", "http://localhost:3001", "https://renting-property-admin.vercel.app"],
+    origin: [
+      "https://renting-property-user.vercel.app",
+      "http://localhost:3000",
+      "http://localhost:3001",
+      "https://renting-property-admin.vercel.app",
+    ],
     credentials: true,
     methods: ["GET", "POST", "PUT", "DELETE"],
-  })
+  }),
 );
 
 // Session
 const isProduction = process.env.IS_PRODUCTION === "true";
 
+app.use(morgan("dev"));
 app.use(
   session({
-    secret: "secret",
+    secret: process.env.SESSION_SECRET,
     resave: false,
     saveUninitialized: false,
     cookie: {
       httpOnly: true,
-      secure: isProduction, // only true in production (needs HTTPS)
-      sameSite: isProduction ? "none" : "lax", // 'none' required for cross-site cookies
-      maxAge: 24 * 60 * 60 * 1000 * 7, // 7 days
+      secure: isProduction,
+      sameSite: isProduction ? "none" : "lax",
+      maxAge: 7 * 24 * 60 * 60 * 1000,
     },
-  })
+  }),
 );
 
 // 🛡️ Override COOP (Fix for Google Sign-In popup)
@@ -102,7 +110,6 @@ app.use((req, res, next) => {
   res.setHeader("Cross-Origin-Opener-Policy", "unsafe-none");
   next();
 });
-
 
 app.use("/images", express.static(path.join(__dirname, "images")));
 app.use("/images/idProof", express.static("images/idProof"));
@@ -126,7 +133,7 @@ app.post("/search_property", search_property);
 app.post(
   "/update_profile",
   profilePicUpload.fields([{ name: "profilePic", maxCount: 1 }]),
-  UpdateProfile
+  UpdateProfile,
 );
 app.post("/sendOtp", sendUserOTP);
 app.post("/verifyOtp", verifyOTP);
@@ -146,7 +153,7 @@ app.post("/cancel_booking", cancel_booking_request);
 app.post(
   "/register_owner",
   idUpload.fields([{ name: "l_Id", maxCount: 1 }]),
-  register_owner
+  register_owner,
 );
 app.post(
   "/upload_property",
@@ -155,7 +162,7 @@ app.post(
     { name: "propertyProof", maxCount: 1 },
     { name: "identityId", maxCount: 1 },
   ]),
-  upload_property
+  upload_property,
 );
 app.post(
   "/edit_property",
@@ -164,12 +171,11 @@ app.post(
     { name: "propertyProof", maxCount: 1 },
     { name: "identityId", maxCount: 1 },
   ]),
-  edit_property
+  edit_property,
 );
 app.post("/delete_property", delete_property);
 app.post("/update_property", UpdateProperty);
-// done 
-
+// done
 
 app.get("/manage_booking", manage_bookings);
 app.get("/manage_property", manage_property);
@@ -202,9 +208,12 @@ app.delete("/delete_owner/:id", deleteOwner);
 app.post(
   "/updateProfileAdmin",
   profilePicUpload.fields([{ name: "profilePic", maxCount: 1 }]),
-  UpdateAdminProfilePic
+  UpdateAdminProfilePic,
 );
 
+app.get("/health", (req, res) => {
+  res.json({ message: "API is running..." });
+});
 //port:
 const PORT = process.env.PORT || 4000;
 app.listen(PORT);

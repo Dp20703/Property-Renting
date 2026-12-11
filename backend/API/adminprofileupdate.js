@@ -32,7 +32,7 @@ async function UpdateAdminProfilePic(req, res) {
 
     await collection.updateOne(
       { _id: ObjectId.createFromHexString(adminId) },
-      { $set: { profilePic } }
+      { $set: { profilePic } },
     );
 
     // Update session
