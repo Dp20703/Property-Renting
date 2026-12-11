@@ -89,7 +89,7 @@ function Main() {
   const getData = async () => {
     try {
       const response = await axios.get(
-        `${BACKEND_URL}/admin_fetch_all_property`
+        `${BACKEND_URL}/admin_fetch_all_property`,
       );
       const responseData = response.data.data || [];
       const revesedData = responseData.reverse();
@@ -109,12 +109,10 @@ function Main() {
   const handleDelete = async (propertyId) => {
     if (window.confirm("Are you sure you want to delete this property?")) {
       try {
-        await axios.delete(
-          `${BACKEND_URL}/delete_property/${propertyId}`
-        );
+        await axios.delete(`${BACKEND_URL}/delete_property/${propertyId}`);
         toast.success("Property deleted successfully");
         setDataItems(
-          dataItems.filter((property) => property._id !== propertyId)
+          dataItems.filter((property) => property._id !== propertyId),
         );
       } catch (error) {
         toast.error("Failed to delete property. Please try again.");
@@ -155,7 +153,7 @@ function Main() {
       (item.zipCode ?? "").toLowerCase().includes(search.toLowerCase()) ||
       (item.propertyType ?? "").toLowerCase().includes(search.toLowerCase()) ||
       (item.status ?? "").toLowerCase().includes(search.toLowerCase()) ||
-      (item.ownerName ?? "").toLowerCase().includes(search.toLowerCase())
+      (item.ownerName ?? "").toLowerCase().includes(search.toLowerCase()),
   );
 
   // Pagination logic:
@@ -163,7 +161,7 @@ function Main() {
   const indexOfFirstRecord = indexOfLastRecord - recordsPerPage;
   const currentRecords = filteredData.slice(
     indexOfFirstRecord,
-    indexOfLastRecord
+    indexOfLastRecord,
   );
   const totalPages = Math.ceil(filteredData.length / recordsPerPage);
 
@@ -174,6 +172,11 @@ function Main() {
 
   return (
     <div className="right_col" role="main" style={{ minHeight: "110vh" }}>
+      {isLoading && (
+        <span>
+          <h4 className="text-center m-5">Loading...</h4>
+        </span>
+      )}
       <div className="row">
         <div className="col-md-12">
           <div className="x_panel">
@@ -230,11 +233,12 @@ function Main() {
                           <td>₹{property.price}</td>
                           <td>
                             <span
-                              className={`badge ${property.status === "Pending" ||
+                              className={`badge ${
+                                property.status === "Pending" ||
                                 property.status === "deleted"
-                                ? "bg-danger text-white"
-                                : "bg-success text-white"
-                                }`}
+                                  ? "bg-danger text-white"
+                                  : "bg-success text-white"
+                              }`}
                             >
                               {property.status.toUpperCase()}
                             </span>
@@ -267,8 +271,9 @@ function Main() {
                       {[...Array(totalPages).keys()].map((page) => (
                         <li
                           key={page}
-                          className={`page - item ${currentPage === page + 1 ? "active" : ""
-                            }`}
+                          className={`page - item ${
+                            currentPage === page + 1 ? "active" : ""
+                          }`}
                           onClick={() => handlePageChange(page + 1)}
                         >
                           <button className="page-link">{page + 1}</button>
@@ -282,7 +287,6 @@ function Main() {
           </div>
         </div>
       </div>
-
       {/* View Property Modal */}
       {modalOpen && selectedProperty && (
         <div

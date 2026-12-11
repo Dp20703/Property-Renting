@@ -50,7 +50,7 @@ function Main() {
 
   useEffect(() => {
     fetchData();
-  }, [fetchData]);
+  }, []);
 
   return (
     <>
@@ -69,7 +69,7 @@ function Main() {
               <Link to={"/profile"}>
                 <img
                   src={`${BACKEND_URL}/images/profilePic/${userData.profilePic}`}
-                  alt='Profile'
+                  alt="Profile"
                   height={90}
                   style={{ width: "88px" }}
                   className="img-circle object-fit-cover profile_img"
@@ -96,15 +96,17 @@ function Main() {
                   <Link to={""} onClick={() => toggleSubmenu("home")}>
                     <i className="fa fa-home"></i> Home
                     <span
-                      className={`fa ${openMenu === "home"
-                        ? "fa-chevron-up"
-                        : "fa-chevron-down"
-                        }`}
+                      className={`fa ${
+                        openMenu === "home"
+                          ? "fa-chevron-up"
+                          : "fa-chevron-down"
+                      }`}
                     ></span>
                   </Link>
                   <ul
-                    className={`nav child_menu ${openMenu === "home" ? "d-block" : "d-none"
-                      }`}
+                    className={`nav child_menu ${
+                      openMenu === "home" ? "d-block" : "d-none"
+                    }`}
                   >
                     <li>
                       <Link to="/">Dashboard</Link>
@@ -116,15 +118,17 @@ function Main() {
                   <Link to={""} onClick={() => toggleSubmenu("manage")}>
                     <i className="fa fa-edit"></i> Manage
                     <span
-                      className={`fa ${openMenu === "manage"
-                        ? "fa-chevron-up"
-                        : "fa-chevron-down"
-                        }`}
+                      className={`fa ${
+                        openMenu === "manage"
+                          ? "fa-chevron-up"
+                          : "fa-chevron-down"
+                      }`}
                     ></span>
                   </Link>
                   <ul
-                    className={`nav child_menu ${openMenu === "manage" ? "d-block" : "d-none"
-                      }`}
+                    className={`nav child_menu ${
+                      openMenu === "manage" ? "d-block" : "d-none"
+                    }`}
                   >
                     <li>
                       <Link to="/manage_users">Manage Users</Link>
@@ -156,15 +160,17 @@ function Main() {
                   <Link href="#" onClick={() => toggleSubmenu("payment")}>
                     <i className="fa fa-money"></i>Payments
                     <span
-                      className={`fa ${openMenu === "payment"
-                        ? "fa-chevron-up"
-                        : "fa-chevron-down"
-                        }`}
+                      className={`fa ${
+                        openMenu === "payment"
+                          ? "fa-chevron-up"
+                          : "fa-chevron-down"
+                      }`}
                     ></span>
                   </Link>
                   <ul
-                    className={`nav child_menu ${openMenu === "payment" ? "d-block" : "d-none"
-                      }`}
+                    className={`nav child_menu ${
+                      openMenu === "payment" ? "d-block" : "d-none"
+                    }`}
                   >
                     <li>
                       <Link to={"/manage_payments"}>Manage Payments</Link>

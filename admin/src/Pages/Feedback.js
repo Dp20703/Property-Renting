@@ -23,9 +23,7 @@ function Main() {
 
   const getData = async () => {
     try {
-      const response = await axios.get(
-        `${BACKEND_URL}/fetch_all_feedback`
-      );
+      const response = await axios.get(`${BACKEND_URL}/fetch_all_feedback`);
       const responseData = response.data.data || [];
       const revesedData = responseData.reverse();
       setFeedbacks(revesedData);
@@ -62,13 +60,13 @@ function Main() {
         responseMessage,
       });
 
-      if (res.status == 200) {
+      if (res.status === 200) {
         setFeedbacks(
           feedbacks.map((feedback) =>
             feedback._id === id
               ? { ...feedback, response: responseMessage, status: "Resolved" }
-              : feedback
-          )
+              : feedback,
+          ),
         );
       }
 
@@ -110,9 +108,7 @@ function Main() {
                     >
                       {/* Feedback Details */}
                       <div className="flex-grow-1">
-                        <h4>
-                          {feedback.name}
-                        </h4>
+                        <h4>{feedback.name}</h4>
                         <p>
                           <strong>Email:</strong> {feedback.email}
                         </p>
@@ -138,7 +134,7 @@ function Main() {
                               onChange={(e) =>
                                 handleResponseChange(
                                   feedback._id,
-                                  e.target.value
+                                  e.target.value,
                                 )
                               }
                             />
@@ -147,9 +143,9 @@ function Main() {
                               onClick={() => handleResponseSubmit(feedback._id)}
                               disabled={loading[feedback._id]}
                             >
-                              {
-                                loading[feedback._id] ? "Sending..." : " Submit Response"
-                              }
+                              {loading[feedback._id]
+                                ? "Sending..."
+                                : " Submit Response"}
                             </button>
                           </div>
                         )}

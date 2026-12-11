@@ -39,28 +39,25 @@ const App = () => {
 
   //for checking session
   useEffect(() => {
-    console.log("1");
     const authenticateUser = async () => {
       try {
         setLoading(true);
-        console.log("11");
 
         const checkAuth = await checkSession();
-        console.log("CHEK AUTH :", checkAuth);
+
         if (checkAuth.isAuth) {
           setIsAuthenticated(true);
-          console.log("IS AUTH TRUE DONE:", isAuthenticated);
         }
       } catch (error) {
         setIsAuthenticated(false);
       } finally {
-        setLoading(false); // Set loading to false after authentication check
+        setLoading(false);
       }
     };
     if (!isAuthenticated) {
-      authenticateUser(); // Check session only if user is not authenticated
+      authenticateUser();
     } else {
-      setLoading(false); // Set loading to false immediately if user is authenticated
+      setLoading(false);
     }
   }, [isAuthenticated]);
 
@@ -68,7 +65,7 @@ const App = () => {
     <>
       <ToastContainer stacked={true} autoClose={1000} />
       {loading ? (
-        <h4 className="text-center">Loading...</h4>
+        <h4 className="text-center m-5">Loading...</h4>
       ) : (
         <BrowserRouter>
           <Routes>
